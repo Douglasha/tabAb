@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "TabAb Slideshow",
+  "version": "1.0.0",
+  "description": "Alterna automaticamente entre abas abertas em múltiplas janelas independentes, com atualização em segundo plano e pausa inteligente quando o usuário interage.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "offscreen",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TabAb Slideshow — Parado nesta janela",
+    "default_icon": {
+      "16": "icons/icon-off-16.png",
+      "32": "icons/icon-off-32.png",
+      "48": "icons/icon-off-48.png",
+      "128": "icons/icon-off-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-on-16.png",
+    "32": "icons/icon-on-32.png",
+    "48": "icons/icon-on-48.png",
+    "128": "icons/icon-on-128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-slideshow": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Iniciar ou parar o slideshow na janela atual"
+    },
+    "resume-slideshow": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Retomar imediatamente o slideshow pausado por interação"
+    }
+  }
+}

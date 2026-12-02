@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabAb Slideshow — Opções</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="brand">
+        <img src="icons/icon-on-48.png" alt="" class="logo" />
+        <div>
+          <h1>TabAb Slideshow</h1>
+          <p>Configurações globais, pausa inteligente por interação e monitoramento multi-janela</p>
+        </div>
+      </div>
+      <div id="saveBanner" class="save-banner hidden">Configurações salvas!</div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Padrões de Alternância e Atualização</h2>
+        <p class="card-desc">Valores aplicados automaticamente a novas janelas. Cada janela pode ter suas próprias configurações independentes pelo popup.</p>
+
+        <div class="form-row">
+          <div>
+            <label for="intervalSeconds">Intervalo padrão entre abas (segundos)</label>
+            <span class="hint">Mínimo 3s, máximo 3600s (1 hora)</span>
+          </div>
+          <input type="number" id="intervalSeconds" min="3" max="3600" value="15" />
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="refreshMode">Atualização de páginas em segundo plano</label>
+            <span class="hint">Recarrega abas ocultas para evitar telas em branco e dados obsoletos</span>
+          </div>
+          <select id="refreshMode">
+            <option value="before">Antes de exibir a próxima aba (Recomendado)</option>
+            <option value="after">Logo após sair da aba atual</option>
+            <option value="off">Desativada (apenas alternar abas)</option>
+          </select>
+        </div>
+
+        <div class="form-row" id="leadRow">
+          <div>
+            <label for="preRefreshLeadSeconds">Antecedência da pré-atualização (segundos)</label>
+            <span class="hint">Quantos segundos antes da troca a próxima aba começa a recarregar</span>
+          </div>
+          <input type="number" id="preRefreshLeadSeconds" min="2" max="60" value="5" />
+        </div>
+
+        <label class="toggle-row">
+          <div>
+            <strong>Recarregar automaticamente quando houver apenas 1 aba</strong>
+            <span class="hint">Útil para telas de monitoramento com um único painel aberto</span>
+          </div>
+          <input type="checkbox" id="reloadSingleTab" />
+          <span class="slider"></span>
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <strong>Ignorar abas fixadas (pinned)</strong>
+            <span class="hint">Não alterna nem recarrega abas fixadas na barra superior</span>
+          </div>
+          <input type="checkbox" id="skipPinnedTabs" />
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <section class="card highlight-card">
+        <h2>Pausa Inteligente por Interação</h2>
+        <p class="card-desc">Impede que o painel troque de aba enquanto alguém estiver interagindo. Afeta apenas a janela onde houve interação — outras janelas e monitores continuam rodando normalmente.</p>
+
+        <label class="toggle-row">
+          <div>
+            <strong>Pausar ao detectar mouse, teclado ou rolagem</strong>
+            <span class="hint">Funciona inclusive dentro de iframes (Power BI, Grafana, Looker, Metabase, etc.)</span>
+          </div>
+          <input type="checkbox" id="pauseOnInteraction" />
+          <span class="slider"></span>
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <strong>Pausar ao trocar de aba manualmente</strong>
+            <span class="hint">Se alguém clicar em uma aba específica da janela, pausa temporariamente a rotação</span>
+          </div>
+          <input type="checkbox" id="pauseOnManualTabSwitch" />
+          <span class="slider"></span>
+        </label>
+
+        <div class="form-row">
+          <div>
+            <label for="inactivityResumeSeconds">Retomar automaticamente após inatividade (segundos)</label>
+            <span class="hint">Tempo sem interação até o slideshow voltar a alternar sozinho</span>
+          </div>
+          <input type="number" id="inactivityResumeSeconds" min="5" max="600" value="30" />
+        </div>
+
+        <label class="toggle-row">
+          <div>
+            <strong>Mostrar aviso discreto na tela enquanto pausado</strong>
+            <span class="hint">Exibe uma pílula no canto inferior direito com contagem regressiva e botão "Retomar"</span>
+          </div>
+          <input type="checkbox" id="showPauseIndicator" />
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Barra de Ferramentas e Inicialização</h2>
+
+        <label class="toggle-row">
+          <div>
+            <strong>Exibir contagem regressiva no ícone fixado</strong>
+            <span class="hint">Mostra o tempo restante (ex: 12s) em vez de apenas "ON"</span>
+          </div>
+          <input type="checkbox" id="showCountdownBadge" />
+          <span class="slider"></span>
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <strong>Modo clique direto no ícone (estilo clássico)</strong>
+            <span class="hint">Clicar no ícone inicia/para imediatamente sem abrir o popup (clique direito abre as opções)</span>
+          </div>
+          <input type="checkbox" id="directClickToggle" />
+          <span class="slider"></span>
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <strong>Iniciar automaticamente ao abrir o navegador</strong>
+            <span class="hint">Inicia o slideshow em todas as janelas ao iniciar Chrome, Edge ou Brave (ideal para TVs e quiosques)</span>
+          </div>
+          <input type="checkbox" id="autoStartOnLaunch" />
+          <span class="slider"></span>
+        </label>
+
+        <div class="save-actions">
+          <button id="saveDefaultsBtn" class="btn btn-primary">Salvar padrões globais</button>
+          <button id="saveApplyAllBtn" class="btn btn-secondary">Salvar e aplicar em todas as janelas abertas</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header-row">
+          <div>
+            <h2>Monitor de Janelas Abertas</h2>
+            <p class="card-desc">Controle individualmente cada janela do navegador em tempo real.</p>
+          </div>
+          <button id="stopAllBtn" class="btn btn-danger-outline hidden">Parar todas</button>
+        </div>
+        <div id="windowsGrid" class="windows-grid">
+          <div class="empty">Carregando janelas...</div>
+        </div>
+      </section>
+
+      <section class="card full-span">
+        <h2>Atalhos e Dicas para Tela Cheia</h2>
+        <div class="tips-grid">
+          <div class="tip-box">
+            <h3>Atalhos da Extensão</h3>
+            <ul>
+              <li><kbd>Alt+Shift+S</kbd> — Iniciar ou parar o slideshow na janela em foco (funciona em tela cheia)</li>
+              <li><kbd>Alt+Shift+R</kbd> — Retomar imediatamente quando pausado por interação</li>
+              <li>Você pode personalizar os atalhos em <code>chrome://extensions/shortcuts</code> (ou <code>brave://</code> / <code>edge://</code>)</li>
+            </ul>
+          </div>
+          <div class="tip-box">
+            <h3>Modo Tela Cheia</h3>
+            <ul>
+              <li><strong>Windows / Linux:</strong> pressione <kbd>F11</kbd> para entrar ou sair da tela cheia</li>
+              <li><strong>ChromeOS:</strong> <kbd>Ctrl+Shift+F</kbd> ou Menu &gt; Zoom &gt; Tela cheia</li>
+              <li><strong>macOS:</strong> <kbd>⌘+Ctrl+F</kbd> ou botão verde da janela</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
