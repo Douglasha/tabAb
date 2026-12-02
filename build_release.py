@@ -35,6 +35,10 @@ def build_zip():
     with open(manifest_path, "r", encoding="utf-8") as f:
         manifest = json.load(f)
 
+    desc = manifest.get("description", "")
+    if len(desc) > 132:
+        raise ValueError(f"description em manifest.json tem {len(desc)} caracteres (máximo permitido pelas lojas: 132)")
+
     version = manifest.get("version", "1.0.0")
     os.makedirs(DIST_DIR, exist_ok=True)
     zip_name = f"tabab-slideshow-v{version}.zip"

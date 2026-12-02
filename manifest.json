@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TabAb Slideshow",
   "version": "1.0.0",
-  "description": "Alterna automaticamente entre abas abertas em múltiplas janelas independentes, com atualização em segundo plano e pausa inteligente quando o usuário interage.",
+  "description": "Alterna abas automaticamente em várias janelas independentes, com atualização em 2º plano e pausa ao interagir.",
   "permissions": [
     "tabs",
     "storage",
